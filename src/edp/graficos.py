@@ -1,4 +1,6 @@
 """Gráficos das soluções."""
+import numpy as np
+from sympy import lambdify
 from sympy.plotting import plot, plot3d
 
 from .parsing import t, x, y
@@ -13,8 +15,13 @@ def superficie(u, xlim=(-5, 5), ylim=(-5, 5), var=y, **kw):
 def instantes(u, ts, xlim=(-5, 5), **kw):
     """Curvas u(x, t) para cada t em ts, no mesmo gráfico. kw vai para plot."""
     kw.setdefault('ylabel', '$u(x, t)$')
-    # eixo vertical à esquerda das curvas, com folga para os rótulos não se tocarem
-    borda = xlim[0] - 0.05*(xlim[1] - xlim[0])
-    kw.setdefault('axis_center', (borda, 0))
-    kw.setdefault('xlim', (borda, xlim[1]))
-    return plot(*[(u.subs(t, ti), (x, *xlim), f'$t = {ti}$') for ti in ts], legend=True, **kw)
+    curvas = [u.subs(t, ti) for ti in ts]
+    # eixos fora das curvas, com folga de 5%, para os rótulos não as cobrirem
+    xs = np.linspace(*xlim, 200)
+    vals = np.concatenate([np.broadcast_to(lambdify(x, c)(xs), xs.shape) for c in curvas])
+    folga_x, folga_y = 0.05*(xlim[1] - xlim[0]), 0.05*(vals.max() - vals.min() or 1)
+    esquerda, base = xlim[0] - folga_x, min(vals.min(), 0) - folga_y
+    kw.setdefault('axis_center', (esquerda, base))
+    kw.setdefault('xlim', (esquerda, xlim[1]))
+    kw.setdefault('ylim', (base, vals.max() + folga_y))
+    return plot(*[(c, (x, *xlim), f'$t = {ti}$') for c, ti in zip(curvas, ts)], legend=True, **kw)
