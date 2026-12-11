@@ -13,5 +13,17 @@ public import EDP.PrimeiraOrdem.Ex09_TermoNaoLinear
 public import EDP.PrimeiraOrdem.Ex10_LinearComTermoU
 public import EDP.PrimeiraOrdem.Ex11_SistemaAcoplado
 public import EDP.Onda.DAlembert
+public import EDP.Onda.Ex01_FormulaGeral
+public import EDP.Onda.Ex02_CordaRepouso
+public import EDP.Onda.Ex03_VelocidadeInicial
+public import EDP.Onda.Ex04_PulsoDividido
 public import EDP.Calor.SeparacaoVariaveis
+public import EDP.Calor.Ex01_DoisModos
+public import EDP.Calor.Ex02_PerfilParabolico
+public import EDP.Calor.Ex03_BarraIsolada
+public import EDP.Calor.Ex04_TemperaturasDiferentes
 public import EDP.Laplace.SeparacaoVariaveis
+public import EDP.Laplace.Ex01_RetanguloUmModo
+public import EDP.Laplace.Ex02_RetanguloParabolico
+public import EDP.Laplace.Ex03_DiscoUmModo
+public import EDP.Laplace.Ex04_DiscoTheta2
