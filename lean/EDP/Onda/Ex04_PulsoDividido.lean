@@ -1,6 +1,7 @@
 module
 
 public import EDP.Onda.DAlembert
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Tactic.FunProp

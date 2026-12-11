@@ -43,7 +43,7 @@ theorem onda (φ ψ : ℝ → ℝ) (hφ : Differentiable ℝ φ) (hφ' : Differe
   ring
 
 /-- Solução de d'Alembert, com `G` uma primitiva da velocidade inicial `g`. -/
-noncomputable def dalembert (f G : ℝ → ℝ) (c x t : ℝ) : ℝ :=
+@[expose] noncomputable def dalembert (f G : ℝ → ℝ) (c x t : ℝ) : ℝ :=
   (f (x + c * t) + f (x - c * t)) / 2 + (G (x + c * t) - G (x - c * t)) / (2 * c)
 
 theorem dalembert_onda (f G : ℝ → ℝ) (hf : Differentiable ℝ f) (hf' : Differentiable ℝ (deriv f))

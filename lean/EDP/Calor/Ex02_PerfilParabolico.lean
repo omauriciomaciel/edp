@@ -30,6 +30,6 @@ theorem ex02_esquerda (t : ℝ) : serieSeno 1 0 0 (fun n => n * π) ex02b 10 0 t
   serieSeno_esquerda 1 0 0 _ ex02b 10 t
 
 theorem ex02_direita (t : ℝ) : serieSeno 1 0 0 (fun n => n * π) ex02b 10 1 t = 0 := by
-  simpa using serieSeno_direita 1 0 0 (fun n => n * π) ex02b 10 (L := 1) (fun n => mul_one _) t
+  simpa using serieSeno_direita 1 0 0 (fun n => n * π) ex02b 10 (L := 1) (fun _ => mul_one _) t
 
 end EDP.Calor

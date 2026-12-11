@@ -32,6 +32,6 @@ theorem ex03_fluxo_esquerda (t : ℝ) :
 
 theorem ex03_fluxo_direita (t : ℝ) :
     deriv (fun x => serieCosseno 1 (1 / 2) (fun n => n * π) ex03b 10 x t) 1 = 0 :=
-  serieCosseno_fluxo_direita 1 (1 / 2) (fun n => n * π) ex03b 10 (L := 1) (fun n => mul_one _) t
+  serieCosseno_fluxo_direita 1 (1 / 2) (fun n => n * π) ex03b 10 (L := 1) (fun _ => mul_one _) t
 
 end EDP.Calor

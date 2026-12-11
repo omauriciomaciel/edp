@@ -29,7 +29,7 @@ namespace EDP.Laplace
 /-! ## Retângulo -/
 
 /-- `Σ_{n < N} c_n sinh(a_n y) sin(a_n x)`. -/
-noncomputable def retangulo (a c : ℕ → ℝ) (N : ℕ) (x y : ℝ) : ℝ :=
+@[expose] noncomputable def retangulo (a c : ℕ → ℝ) (N : ℕ) (x y : ℝ) : ℝ :=
   ∑ n ∈ Finset.range N, c n * sinh (a n * y) * sin (a n * x)
 
 theorem retangulo_laplace (a c : ℕ → ℝ) (N : ℕ) (x y : ℝ) :
@@ -94,7 +94,7 @@ theorem angular2 (m A B θ : ℝ) : HasDerivAt (fun θ => -m * A * sin (m * θ) 
   (seno_x m (-m * A) θ).add (cosseno_x m (m * B) θ)
 
 /-- `α + Σ_{n < N} rⁿ (A_n cos nθ + B_n sin nθ)`. -/
-noncomputable def disco (α : ℝ) (A B : ℕ → ℝ) (N : ℕ) (r θ : ℝ) : ℝ :=
+@[expose] noncomputable def disco (α : ℝ) (A B : ℕ → ℝ) (N : ℕ) (r θ : ℝ) : ℝ :=
   α + ∑ n ∈ Finset.range N, r ^ n * (A n * cos (n * θ) + B n * sin (n * θ))
 
 /-- `r ∂r(r ∂r u) + ∂θθ u = 0`, isto é, `r² Δu = 0` em polares. -/

@@ -30,7 +30,7 @@ theorem ex02_esquerda (y : ℝ) : retangulo (fun n => n * π) ex02c 10 0 y = 0 :
   retangulo_esquerda _ ex02c 10 y
 
 theorem ex02_direita (y : ℝ) : retangulo (fun n => n * π) ex02c 10 1 y = 0 :=
-  retangulo_direita (fun n => n * π) ex02c 10 (L := 1) (fun n => mul_one _) y
+  retangulo_direita (fun n => n * π) ex02c 10 (L := 1) (fun _ => mul_one _) y
 
 theorem ex02_base (x : ℝ) : retangulo (fun n => n * π) ex02c 10 x 0 = 0 :=
   retangulo_base _ ex02c 10 x

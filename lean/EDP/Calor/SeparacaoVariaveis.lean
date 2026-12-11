@@ -44,7 +44,7 @@ theorem temporal (l b S t : ℝ) :
 /-! ## Contorno de Dirichlet: série de senos -/
 
 /-- `α + β x + Σ_{n < N} b_n e^{-k a_n² t} sin(a_n x)`. -/
-noncomputable def serieSeno (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ) : ℝ :=
+@[expose] noncomputable def serieSeno (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ) : ℝ :=
   α + β * x + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * sin (a n * x)
 
 theorem serieSeno_calor (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ) :
@@ -96,7 +96,7 @@ theorem serieSeno_inicial (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x : ℝ
 /-! ## Contorno de Neumann: série de cossenos -/
 
 /-- `α + Σ_{n < N} b_n e^{-k a_n² t} cos(a_n x)`. -/
-noncomputable def serieCosseno (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ) : ℝ :=
+@[expose] noncomputable def serieCosseno (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ) : ℝ :=
   α + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * cos (a n * x)
 
 /-- Fluxo `u_x`: série de senos, nula nos extremos. -/

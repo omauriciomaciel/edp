@@ -36,7 +36,7 @@ theorem ex01_esquerda (t : ℝ) : serieSeno 1 0 0 (fun n => n * π) ex01b 4 0 t 
   serieSeno_esquerda 1 0 0 _ ex01b 4 t
 
 theorem ex01_direita (t : ℝ) : serieSeno 1 0 0 (fun n => n * π) ex01b 4 1 t = 0 := by
-  simpa using serieSeno_direita 1 0 0 (fun n => n * π) ex01b 4 (L := 1) (fun n => mul_one _) t
+  simpa using serieSeno_direita 1 0 0 (fun n => n * π) ex01b 4 (L := 1) (fun _ => mul_one _) t
 
 theorem ex01_inicial (x : ℝ) :
     serieSeno 1 0 0 (fun n => n * π) ex01b 4 x 0 = sin (π * x) + 1 / 2 * sin (3 * π * x) := by

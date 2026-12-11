@@ -35,12 +35,12 @@ theorem ex01_esquerda (y : ℝ) : retangulo (fun n => n * π) ex01c 2 0 y = 0 :=
   retangulo_esquerda _ ex01c 2 y
 
 theorem ex01_direita (y : ℝ) : retangulo (fun n => n * π) ex01c 2 1 y = 0 :=
-  retangulo_direita (fun n => n * π) ex01c 2 (L := 1) (fun n => mul_one _) y
+  retangulo_direita (fun n => n * π) ex01c 2 (L := 1) (fun _ => mul_one _) y
 
 theorem ex01_base (x : ℝ) : retangulo (fun n => n * π) ex01c 2 x 0 = 0 :=
   retangulo_base _ ex01c 2 x
 
 theorem ex01_topo (x : ℝ) : retangulo (fun n => n * π) ex01c 2 x 1 = sin (π * x) := by
-  rw [ex01_forma, mul_one, mul_div_assoc, div_self (sinh_pos.mpr pi_pos).ne', mul_one]
+  rw [ex01_forma, mul_one, mul_div_assoc, div_self (Real.sinh_pos_iff.mpr pi_pos).ne', mul_one]
 
 end EDP.Laplace
