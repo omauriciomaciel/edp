@@ -70,7 +70,8 @@ theorem retangulo_base (a c : ℕ → ℝ) (N : ℕ) (x : ℝ) : retangulo a c N
 
 /-- No lado de cima sobra uma série de senos com coeficientes `c_n sinh(a_n b)`. -/
 theorem retangulo_topo (a c : ℕ → ℝ) (N : ℕ) (x b : ℝ) :
-    retangulo a c N x b = ∑ n ∈ Finset.range N, (c n * sinh (a n * b)) * sin (a n * x) := rfl
+    retangulo a c N x b = ∑ n ∈ Finset.range N, (c n * sinh (a n * b)) * sin (a n * x) := by
+  rw [retangulo]
 
 /-! ## Disco unitário -/
 
