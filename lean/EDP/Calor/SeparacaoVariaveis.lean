@@ -1,5 +1,6 @@
 module
 
+public import EDP.Basico
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -38,20 +39,6 @@ theorem temporal (l b S t : ℝ) :
     have := (hasDerivAt_id' t).const_mul (-l)
     rwa [mul_one] at this
   convert (h.exp.const_mul b).mul_const S using 1
-  ring
-
-theorem linear (a x : ℝ) : HasDerivAt (fun x => a * x) a x := by
-  have := (hasDerivAt_id' x).const_mul a
-  rwa [mul_one] at this
-
-/-- `∂/∂x (c sin(a x)) = a c cos(a x)`. -/
-theorem seno_x (a c x : ℝ) : HasDerivAt (fun x => c * sin (a * x)) (a * c * cos (a * x)) x := by
-  convert (linear a x).sin.const_mul c using 1
-  ring
-
-/-- `∂/∂x (c cos(a x)) = -a c sin(a x)`. -/
-theorem cosseno_x (a c x : ℝ) : HasDerivAt (fun x => c * cos (a * x)) (-a * c * sin (a * x)) x := by
-  convert (linear a x).cos.const_mul c using 1
   ring
 
 /-! ## Contorno de Dirichlet: série de senos -/

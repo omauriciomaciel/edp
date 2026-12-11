@@ -3,6 +3,8 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Tactic.Ring
 
 /-! # Lemas de derivada parcial
 
@@ -42,5 +44,36 @@ theorem hasDerivAt_comp_add_const {f : ℝ → ℝ} (hf : Differentiable ℝ f) 
   have h : HasDerivAt (fun x => x + a) 1 x := (hasDerivAt_id' x).add_const a
   have := (hf (x + a)).hasDerivAt.comp x h
   rwa [mul_one] at this
+
+section Trig
+
+open Real
+
+/-- `∂/∂x (a x) = a`. -/
+theorem linear (a x : ℝ) : HasDerivAt (fun x => a * x) a x := by
+  have := (hasDerivAt_id' x).const_mul a
+  rwa [mul_one] at this
+
+/-- `∂/∂x (c sin(a x)) = a c cos(a x)`. -/
+theorem seno_x (a c x : ℝ) : HasDerivAt (fun x => c * sin (a * x)) (a * c * cos (a * x)) x := by
+  convert (linear a x).sin.const_mul c using 1
+  ring
+
+/-- `∂/∂x (c cos(a x)) = -a c sin(a x)`. -/
+theorem cosseno_x (a c x : ℝ) : HasDerivAt (fun x => c * cos (a * x)) (-a * c * sin (a * x)) x := by
+  convert (linear a x).cos.const_mul c using 1
+  ring
+
+/-- `∂/∂y (c sinh(a y)) = a c cosh(a y)`. -/
+theorem senoh_y (a c y : ℝ) : HasDerivAt (fun y => c * sinh (a * y)) (a * c * cosh (a * y)) y := by
+  convert (linear a y).sinh.const_mul c using 1
+  ring
+
+/-- `∂/∂y (c cosh(a y)) = a c sinh(a y)`. -/
+theorem cossenoh_y (a c y : ℝ) : HasDerivAt (fun y => c * cosh (a * y)) (a * c * sinh (a * y)) y := by
+  convert (linear a y).cosh.const_mul c using 1
+  ring
+
+end Trig
 
 end EDP
