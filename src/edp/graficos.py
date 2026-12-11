@@ -39,9 +39,10 @@ def superficie_disco(u, **kw):
 
 
 def _poucas_marcas(p):
-    """No máximo 5 marcas em x e y, para os rótulos não se sobreporem."""
+    """No máximo 5 marcas em x e y, para os rótulos não se sobreporem. O fim de x e o
+    começo de y se encontram no mesmo canto: tira essas duas marcas."""
     # ponytail: plot.show() recria a figura; ajusta os eixos nela e deixa o Jupyter exibir
     p.process_series()
-    for eixo in (p.ax.xaxis, p.ax.yaxis):
-        eixo.set_major_locator(MaxNLocator(5))
+    p.ax.xaxis.set_major_locator(MaxNLocator(5, prune='upper'))
+    p.ax.yaxis.set_major_locator(MaxNLocator(5, prune='lower'))
     return p
