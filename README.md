@@ -16,7 +16,7 @@ Cada exemplo tem o mesmo nome (`Ex01`, `Ex02`...) no notebook e no arquivo Lean.
 | Exemplo | EDP | Notebook | Prova |
 |---|---|---|---|
 | Ex01 | Transporte $u_t + c u_x = 0$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex01_Transporte](lean/EDP/PrimeiraOrdem/Ex01_Transporte.lean) |
-| Ex02 | $3u_x - 4u_y = x^2$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
+| Ex02 | $3u_x - 4u_y = x^2$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex02_CoeficientesConstantes](lean/EDP/PrimeiraOrdem/Ex02_CoeficientesConstantes.lean) |
 | Ex03 | $-y u_x + x u_y = 4xy$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
 | Ex04 | $5u_x - 4u_y = x^3 + 1 + 2e^{3y}$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
 | Ex05 | $u_y = x^2 + y^2$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
@@ -24,7 +24,7 @@ Cada exemplo tem o mesmo nome (`Ex01`, `Ex02`...) no notebook e no arquivo Lean.
 | Ex07 | $u_x - a u_y = e^{mx}\cos(by)$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
 | Ex08 | Burgers $u u_x + u_y = 0$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | pendente |
 | Ex09 | $u_x + u_y = u^2$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | pendente |
-| Ex10 | $x u_x + y u_y = u$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | pendente |
+| Ex10 | $x u_x + y u_y = u$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | [Ex10_LinearComTermoU](lean/EDP/PrimeiraOrdem/Ex10_LinearComTermoU.lean) |
 | Ex11 | $u u_x + u_y = 1$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | pendente |
 
 [00_introducao_sympy](notebooks/00_introducao_sympy.ipynb) apresenta `parse_latex`,
