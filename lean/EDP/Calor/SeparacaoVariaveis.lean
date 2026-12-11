@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Tactic.Ring
 
@@ -96,7 +97,7 @@ theorem serieSeno_esquerda (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (t : �
   simp [serieSeno]
 
 theorem serieSeno_direita (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) {L : ℝ}
-    (ha : ∀ n : ℕ, a n * L = n * Real.pi) (t : ℝ) :
+    (ha : ∀ n : ℕ, a n * L = n * π) (t : ℝ) :
     serieSeno k α β a b N L t = α + β * L := by
   simp [serieSeno, ha]
 
@@ -147,7 +148,7 @@ theorem serieCosseno_fluxo_esquerda (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) (
   simp [serieCosseno_x]
 
 theorem serieCosseno_fluxo_direita (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) {L : ℝ}
-    (ha : ∀ n : ℕ, a n * L = n * Real.pi) (t : ℝ) :
+    (ha : ∀ n : ℕ, a n * L = n * π) (t : ℝ) :
     deriv (fun x => serieCosseno k α a b N x t) L = 0 := by
   simp [serieCosseno_x, ha]
 
