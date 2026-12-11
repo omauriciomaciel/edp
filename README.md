@@ -4,14 +4,17 @@ Resoluções de Equações Diferenciais Parciais passo a passo. Os notebooks res
 com SymPy e as provas em Lean 4 + Mathlib confirmam que cada solução satisfaz a EDP.
 
 - `src/edp/`: código Python que os notebooks importam (`parsing`, `caracteristicas`,
-  `verificacao`, `graficos`). Corrigir um bug aqui corrige todos os notebooks.
+  `onda`, `verificacao`, `graficos`). Corrigir um bug aqui corrige todos os notebooks.
 - `notebooks/`: um notebook por método. Cada exemplo segue o roteiro enunciado →
   método → resolução → verificação por substituição → gráfico → prova em Lean.
 - `lean/`: as provas. O Lean não procura a solução, só prova que ela funciona.
 
-Cada exemplo tem o mesmo nome (`Ex01`, `Ex02`...) no notebook e no arquivo Lean.
+Cada exemplo tem o mesmo nome (`Ex01`, `Ex02`...) no notebook e no arquivo Lean. A numeração
+recomeça em cada capítulo.
 
 ## Índice
+
+### Primeira ordem
 
 | Exemplo | EDP | Notebook | Prova |
 |---|---|---|---|
@@ -26,6 +29,15 @@ Cada exemplo tem o mesmo nome (`Ex01`, `Ex02`...) no notebook e no arquivo Lean.
 | Ex09 | $u_x + u_y = u^2$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | pendente |
 | Ex10 | $x u_x + y u_y = u$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | [Ex10_LinearComTermoU](lean/EDP/PrimeiraOrdem/Ex10_LinearComTermoU.lean) |
 | Ex11 | $u u_x + u_y = 1$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | pendente |
+
+### Onda
+
+| Exemplo | EDP | Notebook | Prova |
+|---|---|---|---|
+| Ex01 | $u_{tt} = c^2 u_{xx}$, fórmula geral | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | [DAlembert](lean/EDP/Onda/DAlembert.lean) |
+| Ex02 | $f = \sin x$, $g = 0$, $c = 2$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
+| Ex03 | $f = 0$, $g = \cos x$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
+| Ex04 | $f = e^{-x^2}$, $g = 0$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
 
 [00_introducao_sympy](notebooks/00_introducao_sympy.ipynb) apresenta `parse_latex`,
 `dsolve` e sistemas de EDOs.
