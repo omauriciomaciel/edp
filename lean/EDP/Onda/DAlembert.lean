@@ -32,14 +32,18 @@ theorem onda (φ ψ : ℝ → ℝ) (hφ : Differentiable ℝ φ) (hφ' : Differe
   have ux : ∀ x, deriv (fun x => φ (x + c * t) + ψ (x - c * t)) x
       = deriv φ (x + c * t) + deriv ψ (x - c * t) := fun x =>
     ((hasDerivAt_comp_add_const hφ (c * t) x).add (hasDerivAt_comp_sub_const hψ (c * t) x)).deriv
+  have utt : HasDerivAt (fun t => deriv φ (x + c * t) * c + deriv ψ (x - c * t) * -c)
+      (deriv (deriv φ) (x + c * t) * c * c + deriv (deriv ψ) (x - c * t) * -c * -c) t :=
+    ((hasDerivAt_comp_add_mul hφ' x c t).mul_const c).add ((hasDerivAt_comp_sub_mul hψ' x c t).mul_const (-c))
+  have uxx : HasDerivAt (fun x => deriv φ (x + c * t) + deriv ψ (x - c * t))
+      (deriv (deriv φ) (x + c * t) + deriv (deriv ψ) (x - c * t)) x :=
+    (hasDerivAt_comp_add_const hφ' (c * t) x).add (hasDerivAt_comp_sub_const hψ' (c * t) x)
   simp_rw [ut, ux]
-  rw [(((hasDerivAt_comp_add_mul hφ' x c t).mul_const c).add
-        ((hasDerivAt_comp_sub_mul hψ' x c t).mul_const (-c))).deriv,
-      ((hasDerivAt_comp_add_const hφ' (c * t) x).add (hasDerivAt_comp_sub_const hψ' (c * t) x)).deriv]
+  rw [utt.deriv, uxx.deriv]
   ring
 
 /-- Solução de d'Alembert, com `G` uma primitiva da velocidade inicial `g`. -/
-def dalembert (f G : ℝ → ℝ) (c x t : ℝ) : ℝ :=
+noncomputable def dalembert (f G : ℝ → ℝ) (c x t : ℝ) : ℝ :=
   (f (x + c * t) + f (x - c * t)) / 2 + (G (x + c * t) - G (x - c * t)) / (2 * c)
 
 theorem dalembert_onda (f G : ℝ → ℝ) (hf : Differentiable ℝ f) (hf' : Differentiable ℝ (deriv f))
@@ -75,8 +79,12 @@ theorem dalembert_inicial (f G : ℝ → ℝ) (c x : ℝ) : dalembert f G c x 0 
 theorem dalembert_velocidade (f G : ℝ → ℝ) (hf : Differentiable ℝ f) (hG : Differentiable ℝ G)
     {c : ℝ} (hc : c ≠ 0) (x : ℝ) :
     deriv (fun t => dalembert f G c x t) 0 = deriv G x := by
-  have h := (((hasDerivAt_comp_add_mul hf x c 0).add (hasDerivAt_comp_sub_mul hf x c 0)).div_const 2).add
-    (((hasDerivAt_comp_add_mul hG x c 0).sub (hasDerivAt_comp_sub_mul hG x c 0)).div_const (2 * c))
+  have h : HasDerivAt
+      (fun t => (f (x + c * t) + f (x - c * t)) / 2 + (G (x + c * t) - G (x - c * t)) / (2 * c))
+      ((deriv f (x + c * 0) * c + deriv f (x - c * 0) * -c) / 2
+        + (deriv G (x + c * 0) * c - deriv G (x - c * 0) * -c) / (2 * c)) 0 :=
+    (((hasDerivAt_comp_add_mul hf x c 0).add (hasDerivAt_comp_sub_mul hf x c 0)).div_const 2).add
+      (((hasDerivAt_comp_add_mul hG x c 0).sub (hasDerivAt_comp_sub_mul hG x c 0)).div_const (2 * c))
   unfold dalembert
   rw [h.deriv]
   simp only [mul_zero, add_zero, sub_zero]
