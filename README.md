@@ -4,7 +4,7 @@ Resoluções de Equações Diferenciais Parciais passo a passo. Os notebooks res
 com SymPy e as provas em Lean 4 + Mathlib confirmam que cada solução satisfaz a EDP.
 
 - `src/edp/`: código Python que os notebooks importam (`parsing`, `caracteristicas`,
-  `onda`, `calor`, `verificacao`, `graficos`). Corrigir um bug aqui corrige todos os notebooks.
+  `onda`, `calor`, `laplace`, `verificacao`, `graficos`). Corrigir um bug aqui corrige todos os notebooks.
 - `notebooks/`: um notebook por método. Cada exemplo segue o roteiro enunciado →
   método → resolução → verificação por substituição → gráfico → prova em Lean.
 - `lean/`: as provas. O Lean não procura a solução, só prova que ela funciona.
@@ -47,6 +47,15 @@ recomeça em cada capítulo.
 | Ex02 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = x - x^2$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
 | Ex03 | $u_t = u_{xx}$, barra isolada, $f = x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieCosseno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
 | Ex04 | $u_t = u_{xx}$, $u(0) = 0$, $u(1) = 1$, $f = 0$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
+
+### Laplace
+
+| Exemplo | EDP | Notebook | Prova |
+|---|---|---|---|
+| Ex01 | $\Delta u = 0$ em $[0,1]^2$, $u(x, 1) = \sin \pi x$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `retangulo` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
+| Ex02 | $\Delta u = 0$ em $[0,1]^2$, $u(x, 1) = x - x^2$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `retangulo` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
+| Ex03 | $\Delta u = 0$ no disco, $u(1, \theta) = \cos 2\theta$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `disco` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
+| Ex04 | $\Delta u = 0$ no disco, $u(1, \theta) = \theta^2$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `disco` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
 
 [00_introducao_sympy](notebooks/00_introducao_sympy.ipynb) apresenta `parse_latex`,
 `dsolve` e sistemas de EDOs.
