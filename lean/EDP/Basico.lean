@@ -75,6 +75,17 @@ theorem cossenoh_y (a c y : ℝ) : HasDerivAt (fun y => c * cosh (a * y)) (a * c
   convert (linear a y).cosh.const_mul c using 1
   ring
 
+/-- `∂/∂x H(a x + c) = a H'(a x + c)`. -/
+theorem hasDerivAt_comp_mul_add {H : ℝ → ℝ} (hH : Differentiable ℝ H) (a c x : ℝ) :
+    HasDerivAt (fun x => H (a * x + c)) (deriv H (a * x + c) * a) x :=
+  (hH (a * x + c)).hasDerivAt.comp x ((linear a x).add_const c)
+
+/-- `∂/∂y H(c + y) = H'(c + y)`. -/
+theorem hasDerivAt_comp_const_add {H : ℝ → ℝ} (hH : Differentiable ℝ H) (c y : ℝ) :
+    HasDerivAt (fun y => H (c + y)) (deriv H (c + y)) y := by
+  have := (hH (c + y)).hasDerivAt.comp y ((hasDerivAt_id' y).const_add c)
+  rwa [mul_one] at this
+
 end Trig
 
 end EDP
