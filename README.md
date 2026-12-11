@@ -79,3 +79,7 @@ lake build
 
 A CI (`.github/workflows/ci.yml`) executa todos os notebooks e roda `lake build --wfail`
 a cada push, então um `sorry` esquecido falha o build.
+
+## Licença
+
+[MIT](LICENSE).

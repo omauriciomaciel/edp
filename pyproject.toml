@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "edp"
 version = "0.1.0"
 description = "Resoluções de EDPs com SymPy"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"  # numpy 2.5 exige 3.12
 dependencies = ["sympy", "antlr4-python3-runtime==4.11.1", "numpy", "matplotlib"]
