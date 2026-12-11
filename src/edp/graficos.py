@@ -1,7 +1,7 @@
 """Gráficos das soluções."""
 import numpy as np
 from matplotlib.ticker import MaxNLocator
-from sympy import cos, lambdify, pi, sin
+from sympy import cos, latex, lambdify, pi, sin
 from sympy.plotting import plot, plot3d, plot3d_parametric_surface
 
 from .laplace import r, theta
@@ -18,6 +18,7 @@ def instantes(u, ts, xlim=(-5, 5), **kw):
     """Curvas u(x, t) para cada t em ts, no mesmo gráfico. kw vai para plot."""
     kw.setdefault('ylabel', '$u(x, t)$')
     curvas = [u.subs(t, ti) for ti in ts]
+    xlim = tuple(map(float, xlim))  # aceita limites simbólicos, como 2*pi
     # eixos fora das curvas, com folga de 5%, para os rótulos não as cobrirem
     xs = np.linspace(*xlim, 200)
     vals = np.concatenate([np.broadcast_to(lambdify(x, c)(xs), xs.shape) for c in curvas])
@@ -26,7 +27,7 @@ def instantes(u, ts, xlim=(-5, 5), **kw):
     kw.setdefault('axis_center', (esquerda, base))
     kw.setdefault('xlim', (esquerda, xlim[1]))
     kw.setdefault('ylim', (base, vals.max() + folga_y))
-    return plot(*[(c, (x, *xlim), f'$t = {ti}$') for c, ti in zip(curvas, ts)], legend=True, **kw)
+    return plot(*[(c, (x, *xlim), f'$t = {latex(ti)}$') for c, ti in zip(curvas, ts)], legend=True, **kw)
 
 
 def superficie_disco(u, **kw):
