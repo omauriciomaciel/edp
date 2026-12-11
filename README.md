@@ -4,7 +4,7 @@ Resoluções de Equações Diferenciais Parciais passo a passo. Os notebooks res
 com SymPy e as provas em Lean 4 + Mathlib confirmam que cada solução satisfaz a EDP.
 
 - `src/edp/`: código Python que os notebooks importam (`parsing`, `caracteristicas`,
-  `onda`, `verificacao`, `graficos`). Corrigir um bug aqui corrige todos os notebooks.
+  `onda`, `calor`, `verificacao`, `graficos`). Corrigir um bug aqui corrige todos os notebooks.
 - `notebooks/`: um notebook por método. Cada exemplo segue o roteiro enunciado →
   método → resolução → verificação por substituição → gráfico → prova em Lean.
 - `lean/`: as provas. O Lean não procura a solução, só prova que ela funciona.
@@ -38,6 +38,15 @@ recomeça em cada capítulo.
 | Ex02 | $f = \sin x$, $g = 0$, $c = 2$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
 | Ex03 | $f = 0$, $g = \cos x$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
 | Ex04 | $f = e^{-x^2}$, $g = 0$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
+
+### Calor
+
+| Exemplo | EDP | Notebook | Prova |
+|---|---|---|---|
+| Ex01 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = \sin \pi x + \tfrac12 \sin 3\pi x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
+| Ex02 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = x - x^2$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
+| Ex03 | $u_t = u_{xx}$, barra isolada, $f = x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieCosseno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
+| Ex04 | $u_t = u_{xx}$, $u(0) = 0$, $u(1) = 1$, $f = 0$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
 
 [00_introducao_sympy](notebooks/00_introducao_sympy.ipynb) apresenta `parse_latex`,
 `dsolve` e sistemas de EDOs.
