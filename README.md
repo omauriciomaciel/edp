@@ -63,7 +63,7 @@ recomeça em cada capítulo.
 ## Como rodar
 
 ```sh
-python -m venv .venv && . .venv/bin/activate
+python3.12 -m venv .venv && . .venv/bin/activate   # Python 3.12 ou mais novo
 pip install -r requirements.txt   # instala também o pacote edp (-e .)
 jupyter lab notebooks/
 ```

@@ -6,5 +6,5 @@ build-backend = "setuptools.build_meta"
 name = "edp"
 version = "0.1.0"
 description = "Resoluções de EDPs com SymPy"
-requires-python = ">=3.11"
+requires-python = ">=3.12"  # numpy 2.5 exige 3.12
 dependencies = ["sympy", "antlr4-python3-runtime==4.11.1", "numpy", "matplotlib"]
