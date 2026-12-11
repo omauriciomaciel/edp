@@ -67,7 +67,7 @@ theorem serieSeno_calor (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ
       (fun t => α + β * x + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * sin (a n * x))
       (0 + ∑ n ∈ Finset.range N, -(k * a n ^ 2) * (b n * exp (-(k * a n ^ 2) * t) * sin (a n * x))) t :=
     (hasDerivAt_const t (α + β * x)).add
-      (HasDerivAt.sum fun n (_ : n ∈ Finset.range N) => temporal (k * a n ^ 2) (b n) (sin (a n * x)) t)
+      (HasDerivAt.fun_sum fun n (_ : n ∈ Finset.range N) => temporal (k * a n ^ 2) (b n) (sin (a n * x)) t)
   have ux : ∀ x, deriv
       (fun x => α + β * x + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * sin (a n * x)) x
       = β + ∑ n ∈ Finset.range N, a n * (b n * exp (-(k * a n ^ 2) * t)) * cos (a n * x) := by
@@ -76,14 +76,14 @@ theorem serieSeno_calor (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ
     have h : HasDerivAt
         (fun x => α + β * x + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * sin (a n * x))
         (β + ∑ n ∈ Finset.range N, a n * (b n * exp (-(k * a n ^ 2) * t)) * cos (a n * x)) x :=
-      hl.add (HasDerivAt.sum fun n (_ : n ∈ Finset.range N) =>
+      hl.add (HasDerivAt.fun_sum fun n (_ : n ∈ Finset.range N) =>
         seno_x (a n) (b n * exp (-(k * a n ^ 2) * t)) x)
     exact h.deriv
   have uxx : HasDerivAt
       (fun x => β + ∑ n ∈ Finset.range N, a n * (b n * exp (-(k * a n ^ 2) * t)) * cos (a n * x))
       (0 + ∑ n ∈ Finset.range N,
         -a n * (a n * (b n * exp (-(k * a n ^ 2) * t))) * sin (a n * x)) x :=
-    (hasDerivAt_const x β).add (HasDerivAt.sum fun n (_ : n ∈ Finset.range N) =>
+    (hasDerivAt_const x β).add (HasDerivAt.fun_sum fun n (_ : n ∈ Finset.range N) =>
       cosseno_x (a n) (a n * (b n * exp (-(k * a n ^ 2) * t))) x)
   rw [ht.deriv]
   simp_rw [ux]
@@ -96,7 +96,7 @@ theorem serieSeno_esquerda (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) (t : �
   simp [serieSeno]
 
 theorem serieSeno_direita (k α β : ℝ) (a b : ℕ → ℝ) (N : ℕ) {L : ℝ}
-    (ha : ∀ n : ℕ, a n * L = n * π) (t : ℝ) :
+    (ha : ∀ n : ℕ, a n * L = n * Real.pi) (t : ℝ) :
     serieSeno k α β a b N L t = α + β * L := by
   simp [serieSeno, ha]
 
@@ -119,7 +119,7 @@ theorem serieCosseno_x (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ) :
   have h : HasDerivAt
       (fun x => α + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * cos (a n * x))
       (0 + ∑ n ∈ Finset.range N, -a n * (b n * exp (-(k * a n ^ 2) * t)) * sin (a n * x)) x :=
-    (hasDerivAt_const x α).add (HasDerivAt.sum fun n (_ : n ∈ Finset.range N) =>
+    (hasDerivAt_const x α).add (HasDerivAt.fun_sum fun n (_ : n ∈ Finset.range N) =>
       cosseno_x (a n) (b n * exp (-(k * a n ^ 2) * t)) x)
   rw [h.deriv, zero_add]
 
@@ -132,11 +132,11 @@ theorem serieCosseno_calor (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) (x t : ℝ
       (fun t => α + ∑ n ∈ Finset.range N, b n * exp (-(k * a n ^ 2) * t) * cos (a n * x))
       (0 + ∑ n ∈ Finset.range N, -(k * a n ^ 2) * (b n * exp (-(k * a n ^ 2) * t) * cos (a n * x))) t :=
     (hasDerivAt_const t α).add
-      (HasDerivAt.sum fun n (_ : n ∈ Finset.range N) => temporal (k * a n ^ 2) (b n) (cos (a n * x)) t)
+      (HasDerivAt.fun_sum fun n (_ : n ∈ Finset.range N) => temporal (k * a n ^ 2) (b n) (cos (a n * x)) t)
   have uxx : HasDerivAt
       (fun x => ∑ n ∈ Finset.range N, -a n * (b n * exp (-(k * a n ^ 2) * t)) * sin (a n * x))
       (∑ n ∈ Finset.range N, a n * (-a n * (b n * exp (-(k * a n ^ 2) * t))) * cos (a n * x)) x :=
-    HasDerivAt.sum fun n (_ : n ∈ Finset.range N) =>
+    HasDerivAt.fun_sum fun n (_ : n ∈ Finset.range N) =>
       seno_x (a n) (-a n * (b n * exp (-(k * a n ^ 2) * t))) x
   rw [ht.deriv, uxx.deriv, zero_add, Finset.mul_sum]
   refine Finset.sum_congr rfl fun n _ => ?_
@@ -147,7 +147,7 @@ theorem serieCosseno_fluxo_esquerda (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) (
   simp [serieCosseno_x]
 
 theorem serieCosseno_fluxo_direita (k α : ℝ) (a b : ℕ → ℝ) (N : ℕ) {L : ℝ}
-    (ha : ∀ n : ℕ, a n * L = n * π) (t : ℝ) :
+    (ha : ∀ n : ℕ, a n * L = n * Real.pi) (t : ℝ) :
     deriv (fun x => serieCosseno k α a b N x t) L = 0 := by
   simp [serieCosseno_x, ha]
 
