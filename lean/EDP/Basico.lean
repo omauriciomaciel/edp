@@ -1,6 +1,8 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-! # Lemas de derivada parcial
 
@@ -8,6 +10,8 @@ Derivada parcial de `u(x, t)` em `t` é `deriv (fun t => u x t) t`, e em `x` é
 `deriv (fun x => u x t) x`. Os lemas abaixo são as regras da cadeia que as
 soluções por características usam.
 -/
+
+public section
 
 namespace EDP
 
