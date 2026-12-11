@@ -21,10 +21,10 @@ recomeça em cada capítulo.
 | Ex01 | Transporte $u_t + c u_x = 0$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex01_Transporte](lean/EDP/PrimeiraOrdem/Ex01_Transporte.lean) |
 | Ex02 | $3u_x - 4u_y = x^2$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex02_CoeficientesConstantes](lean/EDP/PrimeiraOrdem/Ex02_CoeficientesConstantes.lean) |
 | Ex03 | $-y u_x + x u_y = 4xy$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex03_Rotacao](lean/EDP/PrimeiraOrdem/Ex03_Rotacao.lean) |
-| Ex04 | $5u_x - 4u_y = x^3 + 1 + 2e^{3y}$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
+| Ex04 | $5u_x - 4u_y = x^3 + 1 + 2e^{3y}$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex04_TermoExponencial](lean/EDP/PrimeiraOrdem/Ex04_TermoExponencial.lean) |
 | Ex05 | $u_y = x^2 + y^2$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex05_SoUy](lean/EDP/PrimeiraOrdem/Ex05_SoUy.lean) |
-| Ex06 | $u_x - 3u_y = \sin x + \cos y$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
-| Ex07 | $u_x - a u_y = e^{mx}\cos(by)$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | pendente |
+| Ex06 | $u_x - 3u_y = \sin x + \cos y$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex06_LadoDireitoTrigonometrico](lean/EDP/PrimeiraOrdem/Ex06_LadoDireitoTrigonometrico.lean) |
+| Ex07 | $u_x - a u_y = e^{mx}\cos(by)$ | [lineares](notebooks/01_primeira_ordem/01_caracteristicas_lineares.ipynb) | [Ex07_ParametrosSimbolicos](lean/EDP/PrimeiraOrdem/Ex07_ParametrosSimbolicos.lean) |
 | Ex08 | Burgers $u u_x + u_y = 0$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | [Ex08_Burgers](lean/EDP/PrimeiraOrdem/Ex08_Burgers.lean) |
 | Ex09 | $u_x + u_y = u^2$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | [Ex09_TermoNaoLinear](lean/EDP/PrimeiraOrdem/Ex09_TermoNaoLinear.lean) |
 | Ex10 | $x u_x + y u_y = u$ | [quasilineares](notebooks/01_primeira_ordem/02_quasilineares.ipynb) | [Ex10_LinearComTermoU](lean/EDP/PrimeiraOrdem/Ex10_LinearComTermoU.lean) |
