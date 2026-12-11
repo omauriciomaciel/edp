@@ -23,12 +23,13 @@ theorem ex10 (x y : ℝ) (hy : y ≠ 0) :
     x * deriv (fun x => x ^ 2 / y) x + y * deriv (fun y => x ^ 2 / y) y = x ^ 2 / y := by
   have hx : HasDerivAt (fun x : ℝ => x ^ 2 / y) (2 * x / y) x := by
     convert (hasDerivAt_pow 2 x).div_const y using 1
-    first | (norm_num; ring) | norm_num | (push_cast; ring)
+    norm_num
   have hy' : HasDerivAt (fun y : ℝ => x ^ 2 / y) (-(x ^ 2) / y ^ 2) y := by
     convert (hasDerivAt_const y (x ^ 2)).div (hasDerivAt_id' y) hy using 1
     ring
   rw [hx.deriv, hy'.deriv]
-  first | (field_simp; ring) | field_simp
+  field_simp
+  ring
 
 theorem ex10_inicial (s : ℝ) : (fun x y : ℝ => x ^ 2 / y) s 1 = s ^ 2 := div_one _
 

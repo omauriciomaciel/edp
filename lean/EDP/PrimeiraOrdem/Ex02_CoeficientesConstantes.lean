@@ -20,7 +20,8 @@ theorem ex02 (x y : ℝ) :
     3 * deriv (fun x => x ^ 3 / 9) x - 4 * deriv (fun _ : ℝ => x ^ 3 / 9) y = x ^ 2 := by
   have hx : HasDerivAt (fun x : ℝ => x ^ 3 / 9) (x ^ 2 / 3) x := by
     convert (hasDerivAt_pow 3 x).div_const 9 using 1
-    first | (norm_num; ring) | norm_num | (push_cast; ring)
+    norm_num
+    ring
   rw [hx.deriv, deriv_const]
   ring
 
