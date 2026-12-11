@@ -23,7 +23,7 @@ noncomputable def ex01c (n : ℕ) : ℝ := if n = 1 then 1 / sinh π else 0
 
 theorem ex01_forma (x y : ℝ) :
     retangulo (fun n => n * π) ex01c 2 x y = sin (π * x) * sinh (π * y) / sinh π := by
-  simp [retangulo, ex01c, Finset.sum_range_succ]
+  simp [retangulo, ex01c]
   ring
 
 theorem ex01_laplace (x y : ℝ) :

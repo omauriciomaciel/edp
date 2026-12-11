@@ -24,7 +24,13 @@ noncomputable def ex01b (n : ℕ) : ℝ := if n = 1 then 1 else if n = 3 then 1 
 theorem ex01_forma (x t : ℝ) :
     serieSeno 1 0 0 (fun n => n * π) ex01b 4 x t
       = exp (-(π ^ 2) * t) * sin (π * x) + 1 / 2 * exp (-(9 * π ^ 2) * t) * sin (3 * π * x) := by
-  simp [serieSeno, ex01b, Finset.sum_range_succ]
+  have h0 : ex01b 0 = 0 := by simp [ex01b]
+  have h1 : ex01b 1 = 1 := by simp [ex01b]
+  have h2 : ex01b 2 = 0 := by simp [ex01b]
+  have h3 : ex01b 3 = 1 / 2 := by simp [ex01b]
+  rw [serieSeno]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, h0, h1, h2, h3, Nat.cast_zero, Nat.cast_one,
+    Nat.cast_ofNat]
   ring_nf
 
 theorem ex01_calor (x t : ℝ) :

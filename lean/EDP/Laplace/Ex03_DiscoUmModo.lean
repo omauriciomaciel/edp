@@ -20,7 +20,7 @@ namespace EDP.Laplace
 noncomputable def ex03A (n : ℕ) : ℝ := if n = 2 then 1 else 0
 
 theorem ex03_forma (r θ : ℝ) : disco 0 ex03A (fun _ => 0) 3 r θ = r ^ 2 * cos (2 * θ) := by
-  simp [disco, ex03A, Finset.sum_range_succ]
+  simp [disco, ex03A]
 
 theorem ex03_laplace (r θ : ℝ) :
     deriv (fun r => r * deriv (fun r => disco 0 ex03A (fun _ => 0) 3 r θ) r) r * r
