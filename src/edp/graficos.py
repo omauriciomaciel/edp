@@ -11,7 +11,7 @@ from .parsing import t, x, y
 def superficie(u, xlim=(-5, 5), ylim=(-5, 5), var=y, **kw):
     """Superfície z = u(x, var), com var = y (padrão) ou t. kw vai para plot3d."""
     kw.setdefault('zlabel', f'$u(x, {var})$')
-    return plot3d(u, (x, *xlim), (var, *ylim), **kw)
+    return _poucas_marcas(plot3d(u, (x, *xlim), (var, *ylim), show=False, **kw))
 
 
 def instantes(u, ts, xlim=(-5, 5), **kw):
@@ -34,8 +34,12 @@ def superficie_disco(u, **kw):
     kw.setdefault('zlabel', r'$u(r, \theta)$')
     kw.setdefault('xlabel', '$x$')
     kw.setdefault('ylabel', '$y$')
-    p = plot3d_parametric_surface(r*cos(theta), r*sin(theta), u, (r, 0, 1), (theta, -pi, pi),
-                                  show=False, **kw)
+    return _poucas_marcas(plot3d_parametric_surface(r*cos(theta), r*sin(theta), u, (r, 0, 1),
+                                                    (theta, -pi, pi), show=False, **kw))
+
+
+def _poucas_marcas(p):
+    """No máximo 5 marcas em x e y, para os rótulos não se sobreporem."""
     # ponytail: plot.show() recria a figura; ajusta os eixos nela e deixa o Jupyter exibir
     p.process_series()
     for eixo in (p.ax.xaxis, p.ax.yaxis):
