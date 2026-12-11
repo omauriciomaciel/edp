@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      # os asserts de cada notebook são os testes: qualquer erro falha o job
+      - name: Executa os notebooks
+        run: |
+          for nb in $(find notebooks -name '*.ipynb' | sort); do
+            jupyter nbconvert --to notebook --execute --stdout "$nb" > /dev/null
+          done
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          # warning vira erro: um `sorry` esquecido derruba o build
+          build-args: --wfail
