@@ -1,8 +1,10 @@
 """Gráficos das soluções."""
 import numpy as np
-from sympy import lambdify
-from sympy.plotting import plot, plot3d
+from matplotlib.ticker import MaxNLocator
+from sympy import cos, lambdify, pi, sin
+from sympy.plotting import plot, plot3d, plot3d_parametric_surface
 
+from .laplace import r, theta
 from .parsing import t, x, y
 
 
@@ -25,3 +27,17 @@ def instantes(u, ts, xlim=(-5, 5), **kw):
     kw.setdefault('xlim', (esquerda, xlim[1]))
     kw.setdefault('ylim', (base, vals.max() + folga_y))
     return plot(*[(c, (x, *xlim), f'$t = {ti}$') for c, ti in zip(curvas, ts)], legend=True, **kw)
+
+
+def superficie_disco(u, **kw):
+    """Superfície z = u(r, θ) sobre o disco unitário. kw vai para plot3d_parametric_surface."""
+    kw.setdefault('zlabel', r'$u(r, \theta)$')
+    kw.setdefault('xlabel', '$x$')
+    kw.setdefault('ylabel', '$y$')
+    p = plot3d_parametric_surface(r*cos(theta), r*sin(theta), u, (r, 0, 1), (theta, -pi, pi),
+                                  show=False, **kw)
+    # ponytail: plot.show() recria a figura; ajusta os eixos nela e deixa o Jupyter exibir
+    p.process_series()
+    for eixo in (p.ax.xaxis, p.ax.yaxis):
+        eixo.set_major_locator(MaxNLocator(5))
+    return p
