@@ -10,7 +10,8 @@ com SymPy e as provas em Lean 4 + Mathlib confirmam que cada solução satisfaz 
 - `lean/`: as provas. O Lean não procura a solução, só prova que ela funciona.
 
 Cada exemplo tem o mesmo nome (`Ex01`, `Ex02`...) no notebook e no arquivo Lean. A numeração
-recomeça em cada capítulo.
+recomeça em cada capítulo. Em onda, calor e Laplace, um arquivo geral (`DAlembert.lean`,
+`SeparacaoVariaveis.lean`) prova o método, e cada `ExNN_*.lean` o aplica ao exemplo do notebook.
 
 ## Índice
 
@@ -34,28 +35,28 @@ recomeça em cada capítulo.
 
 | Exemplo | EDP | Notebook | Prova |
 |---|---|---|---|
-| Ex01 | $u_{tt} = c^2 u_{xx}$, fórmula geral | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | [DAlembert](lean/EDP/Onda/DAlembert.lean) |
-| Ex02 | $f = \sin x$, $g = 0$, $c = 2$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
-| Ex03 | $f = 0$, $g = \cos x$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
-| Ex04 | $f = e^{-x^2}$, $g = 0$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | caso de [DAlembert](lean/EDP/Onda/DAlembert.lean) |
+| Ex01 | $u_{tt} = c^2 u_{xx}$, fórmula geral | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | [Ex01_FormulaGeral](lean/EDP/Onda/Ex01_FormulaGeral.lean) |
+| Ex02 | $f = \sin x$, $g = 0$, $c = 2$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | [Ex02_CordaRepouso](lean/EDP/Onda/Ex02_CordaRepouso.lean) |
+| Ex03 | $f = 0$, $g = \cos x$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | [Ex03_VelocidadeInicial](lean/EDP/Onda/Ex03_VelocidadeInicial.lean) |
+| Ex04 | $f = e^{-x^2}$, $g = 0$, $c = 1$ | [d'Alembert](notebooks/02_onda/01_dalembert.ipynb) | [Ex04_PulsoDividido](lean/EDP/Onda/Ex04_PulsoDividido.lean) |
 
 ### Calor
 
 | Exemplo | EDP | Notebook | Prova |
 |---|---|---|---|
-| Ex01 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = \sin \pi x + \tfrac12 \sin 3\pi x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
-| Ex02 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = x - x^2$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
-| Ex03 | $u_t = u_{xx}$, barra isolada, $f = x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieCosseno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
-| Ex04 | $u_t = u_{xx}$, $u(0) = 0$, $u(1) = 1$, $f = 0$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | caso de `serieSeno` em [SeparacaoVariaveis](lean/EDP/Calor/SeparacaoVariaveis.lean) |
+| Ex01 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = \sin \pi x + \tfrac12 \sin 3\pi x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | [Ex01_DoisModos](lean/EDP/Calor/Ex01_DoisModos.lean) |
+| Ex02 | $u_t = u_{xx}$, $u = 0$ nos extremos, $f = x - x^2$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | [Ex02_PerfilParabolico](lean/EDP/Calor/Ex02_PerfilParabolico.lean) |
+| Ex03 | $u_t = u_{xx}$, barra isolada, $f = x$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | [Ex03_BarraIsolada](lean/EDP/Calor/Ex03_BarraIsolada.lean) |
+| Ex04 | $u_t = u_{xx}$, $u(0) = 0$, $u(1) = 1$, $f = 0$ | [separação de variáveis](notebooks/03_calor/01_separacao_variaveis.ipynb) | [Ex04_TemperaturasDiferentes](lean/EDP/Calor/Ex04_TemperaturasDiferentes.lean) |
 
 ### Laplace
 
 | Exemplo | EDP | Notebook | Prova |
 |---|---|---|---|
-| Ex01 | $\Delta u = 0$ em $[0,1]^2$, $u(x, 1) = \sin \pi x$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `retangulo` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
-| Ex02 | $\Delta u = 0$ em $[0,1]^2$, $u(x, 1) = x - x^2$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `retangulo` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
-| Ex03 | $\Delta u = 0$ no disco, $u(1, \theta) = \cos 2\theta$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `disco` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
-| Ex04 | $\Delta u = 0$ no disco, $u(1, \theta) = \theta^2$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | caso de `disco` em [SeparacaoVariaveis](lean/EDP/Laplace/SeparacaoVariaveis.lean) |
+| Ex01 | $\Delta u = 0$ em $[0,1]^2$, $u(x, 1) = \sin \pi x$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | [Ex01_RetanguloUmModo](lean/EDP/Laplace/Ex01_RetanguloUmModo.lean) |
+| Ex02 | $\Delta u = 0$ em $[0,1]^2$, $u(x, 1) = x - x^2$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | [Ex02_RetanguloParabolico](lean/EDP/Laplace/Ex02_RetanguloParabolico.lean) |
+| Ex03 | $\Delta u = 0$ no disco, $u(1, \theta) = \cos 2\theta$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | [Ex03_DiscoUmModo](lean/EDP/Laplace/Ex03_DiscoUmModo.lean) |
+| Ex04 | $\Delta u = 0$ no disco, $u(1, \theta) = \theta^2$ | [separação de variáveis](notebooks/04_laplace/01_separacao_variaveis.ipynb) | [Ex04_DiscoTheta2](lean/EDP/Laplace/Ex04_DiscoTheta2.lean) |
 
 [00_introducao_sympy](notebooks/00_introducao_sympy.ipynb) apresenta `parse_latex`,
 `dsolve` e sistemas de EDOs.
